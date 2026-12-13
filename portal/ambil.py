@@ -35,10 +35,13 @@ def muat_json(path: Path, bawaan):
 
 
 def _ambil_satu(sumber: dict, url: str):
-    try:
-        return sumber, url, parse_feed(ambil_url(url)), None
-    except Exception as e:  # satu sumber gagal tidak boleh menghentikan yang lain
-        return sumber, url, [], f"{type(e).__name__}: {e}"[:200]
+    galat = None
+    for timeout in (20, 45):  # satu kali coba ulang untuk timeout/gangguan sesaat
+        try:
+            return sumber, url, parse_feed(ambil_url(url, timeout)), None
+        except Exception as e:  # satu sumber gagal tidak boleh menghentikan yang lain
+            galat = f"{type(e).__name__}: {e}"[:200]
+    return sumber, url, [], galat
 
 
 def jalankan(config: Path, data: Path, waktu: datetime | None = None) -> dict:
