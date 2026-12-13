@@ -1,0 +1,4 @@
+{"kriteria":["Kriteria contoh."],"sumber":[
+ {"id":"contoh","nama":"Media Contoh","situs":"https://contoh.test","pemilik":"PT Contoh","aktif":true,"rss":["tests/fixtures/rss.xml","tests/fixtures/atom.xml","tests/fixtures/rusak.xml"]},
+ {"id":"mati","nama":"Media Mati","situs":"https://mati.test","pemilik":"-","aktif":true,"rss":["tests/fixtures/tidak-ada.xml"]}
+]}

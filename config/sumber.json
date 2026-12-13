@@ -1,0 +1,91 @@
+{
+  "_catatan": "Daftar sumber. URL RSS belum diverifikasi dari lingkungan pembuatan: jalankan `python run.py cek-sumber` lalu perbaiki yang gagal. Isi/verifikasi kolom 'pemilik' sebelum portal dibuka untuk umum.",
+  "kriteria": [
+    "Terverifikasi Dewan Pers (cek di dewanpers.or.id/data/perusahaanpers).",
+    "Memiliki susunan redaksi dan alamat yang jelas serta mekanisme hak jawab/koreksi.",
+    "Pemilik bukan pengurus aktif partai politik.",
+    "Menyediakan RSS publik; portal hanya menampilkan judul, cuplikan singkat, dan tautan ke artikel asli."
+  ],
+  "sumber": [
+    {
+      "id": "tempo",
+      "nama": "Tempo",
+      "situs": "https://www.tempo.co",
+      "pemilik": "PT Tempo Inti Media Tbk",
+      "aktif": true,
+      "rss": [
+        "https://rss.tempo.co/nasional",
+        "https://rss.tempo.co/politik"
+      ]
+    },
+    {
+      "id": "kompas",
+      "nama": "Kompas.com",
+      "situs": "https://www.kompas.com",
+      "pemilik": "Kompas Gramedia",
+      "aktif": false,
+      "rss": [],
+      "keterangan": "Nonaktif sementara: URL RSS resmi belum diketahui. Isi lalu set aktif: true."
+    },
+    {
+      "id": "detik",
+      "nama": "detikcom",
+      "situs": "https://www.detik.com",
+      "pemilik": "CT Corp",
+      "aktif": true,
+      "rss": [
+        "https://news.detik.com/berita/rss"
+      ]
+    },
+    {
+      "id": "cnnindonesia",
+      "nama": "CNN Indonesia",
+      "situs": "https://www.cnnindonesia.com",
+      "pemilik": "CT Corp (lisensi CNN)",
+      "aktif": true,
+      "rss": [
+        "https://www.cnnindonesia.com/nasional/rss"
+      ]
+    },
+    {
+      "id": "bbcindonesia",
+      "nama": "BBC News Indonesia",
+      "situs": "https://www.bbc.com/indonesia",
+      "pemilik": "BBC (Inggris)",
+      "aktif": true,
+      "rss": [
+        "https://feeds.bbci.co.uk/indonesia/rss.xml"
+      ]
+    },
+    {
+      "id": "liputan6",
+      "nama": "Liputan6.com",
+      "situs": "https://www.liputan6.com",
+      "pemilik": "Emtek",
+      "aktif": true,
+      "rss": [
+        "https://feed.liputan6.com/rss/news"
+      ]
+    },
+    {
+      "id": "tirto",
+      "nama": "Tirto.id",
+      "situs": "https://tirto.id",
+      "pemilik": "(verifikasi)",
+      "aktif": false,
+      "rss": [],
+      "keterangan": "Nonaktif sementara: URL RSS resmi belum diketahui. Isi lalu set aktif: true."
+    },
+    {
+      "id": "antara",
+      "nama": "Antara",
+      "situs": "https://www.antaranews.com",
+      "pemilik": "Kantor berita negara (BUMN)",
+      "aktif": false,
+      "rss": [
+        "https://www.antaranews.com/rss/politik.xml"
+      ],
+      "keterangan": "Nonaktif: kantor berita milik negara. Aktifkan jika tim memutuskan sumber milik negara memenuhi kriteria."
+    }
+  ]
+}
