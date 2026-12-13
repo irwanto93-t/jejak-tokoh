@@ -1,4 +1,5 @@
 import json
+import urllib.parse
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -105,7 +106,7 @@ class TesFoto(unittest.TestCase):
             d = Path(d)
             h = foto.jalankan(FIX / "config", d / "data", self.palsu("CC BY-SA 4.0"), WAKTU)
             self.assertEqual(h["baru"], ["budi-santoso"])
-            self.assertEqual(h["tanpa_foto"], ["sari-wulandari"])
+            self.assertEqual([x.split(":")[0] for x in h["tanpa_foto"]], ["sari-wulandari"])
             meta = json.loads((d / "data" / "foto" / "foto.json").read_text())
             self.assertEqual(meta["budi-santoso"]["penulis"], "Fotografer A")
             # Jalan kedua tidak mengunduh ulang dan tidak mencoba lagi sebelum 7 hari.
@@ -121,3 +122,22 @@ class TesFoto(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             h = foto.jalankan(FIX / "config", Path(d), self.palsu("Fair use"), WAKTU)
             self.assertEqual(h["baru"], [])
+
+
+class TesFotoWikidata(unittest.TestCase):
+    def test_cadangan_wikidata(self):
+        from portal.foto import cari_foto
+
+        def get(url):
+            if "rest_v1/page/summary/" in url:
+                return json.dumps({"type": "standard", "wikibase_item": "Q1",
+                                   "originalimage": {"source": "https://upload.wikimedia.org/wikipedia/id/a/ab/Lokal.jpg"}}).encode()
+            if "wikidata.org" in url:
+                return json.dumps({"entities": {"Q1": {"claims": {"P18": [{"mainsnak": {"datavalue": {"value": "Potret Resmi.jpg"}}}]}}}}).encode()
+            if "commons.wikimedia.org/w/api.php" in url:
+                self.assertIn("Potret_Resmi.jpg", urllib.parse.unquote(url))
+                return json.dumps({"query": {"pages": {"1": {"imageinfo": [{"url": "u", "descriptionurl": "d",
+                    "extmetadata": {"LicenseShortName": {"value": "Public domain"}}}]}}}}).encode()
+            raise AssertionError(url)
+
+        self.assertEqual(cari_foto("Tokoh", get)["berkas"], "Potret_Resmi.jpg")

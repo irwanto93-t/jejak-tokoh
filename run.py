@@ -32,7 +32,8 @@ def main(argv):
     if cmd == "foto":
         h = foto.jalankan(CONFIG, DATA)
         print(f"Foto baru: {h['baru'] or '-'}")
-        print(f"Tanpa foto berlisensi bebas: {h['tanpa_foto'] or '-'}")
+        for x in h["tanpa_foto"]:
+            print(f"  tanpa foto: {x}")
         for g in h["galat"]:
             print(f"  ! {g}")
         return 0
