@@ -44,7 +44,7 @@ python -m unittest         # tes
 
 1. Jalankan `python run.py sampel 30`, lalu isi kolom `benar (y/n)`. Catat persentase salah kelompok.
 2. Untuk setiap kesalahan, tambahkan frasa ke `kecuali` atau ubah alias tokoh itu.
-3. Catat angka pengunjung. Pasang analitik ramah privasi seperti GoatCounter atau Cloudflare Web Analytics dengan menambah satu `<script>` di `portal/bangun.py`.
+3. Catat angka pengunjung di dasbor GoatCounter (`https://<kode>.goatcounter.com`). Kodenya diatur di `config/situs.json` → `goatcounter`; kosongkan untuk mematikan analitik.
 
 ## Aturan pencocokan
 

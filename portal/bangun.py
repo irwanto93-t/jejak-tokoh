@@ -66,7 +66,13 @@ class Situs:
 <main class="lebar">{isi}</main>
 <footer class="lebar kaki"><p>{e(s['nama'])} hanya menampilkan judul dan cuplikan; hak cipta artikel milik masing-masing media. Diperbarui otomatis · terakhir {e(tgl_pendek(self.waktu.isoformat()))}.</p>
 <p>{e(s['kontak_koreksi'])}{f' <a href="{e(s["tautan_koreksi"])}">Laporkan</a>' if s.get('tautan_koreksi') else ''}</p></footer>
-<script src="{akar}static/app.js"></script></body></html>"""
+<script src="{akar}static/app.js"></script>{self.analitik()}</body></html>"""
+
+    def analitik(self) -> str:
+        kode = self.situs.get("goatcounter", "").strip()
+        if not kode or not kode.replace("-", "").isalnum():
+            return ""
+        return f'<script data-goatcounter="https://{e(kode)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
 
     def kartu_artikel(self, a: dict, akar: str, tampil_tokoh=True) -> str:
         chips = ""
