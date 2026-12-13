@@ -1,35 +1,185 @@
 {
-  "_catatan": "Daftar awal tokoh. 'alias' dicocokkan peka huruf besar/kecil dan per kata utuh. 'kecuali' = frasa yang dibuang dulu sebelum mencocokkan (untuk mencegah salah kelompok). Periksa jabatan sebelum dipublikasikan.",
-  "tokoh": [
-    {"slug": "prabowo-subianto", "nama": "Prabowo Subianto", "jabatan": "Presiden RI", "partai": "Gerindra",
-     "alias": ["Prabowo Subianto", "Prabowo"], "kecuali": []},
-    {"slug": "gibran-rakabuming-raka", "nama": "Gibran Rakabuming Raka", "jabatan": "Wakil Presiden RI", "partai": "",
-     "alias": ["Gibran Rakabuming Raka", "Gibran Rakabuming", "Gibran"], "kecuali": []},
-    {"slug": "joko-widodo", "nama": "Joko Widodo", "jabatan": "Presiden RI 2014–2024", "partai": "",
-     "alias": ["Joko Widodo", "Jokowi"], "kecuali": []},
-    {"slug": "megawati-soekarnoputri", "nama": "Megawati Soekarnoputri", "jabatan": "Ketua Umum PDI-P", "partai": "PDI-P",
-     "alias": ["Megawati Soekarnoputri", "Megawati"], "kecuali": []},
-    {"slug": "puan-maharani", "nama": "Puan Maharani", "jabatan": "Ketua DPR RI", "partai": "PDI-P",
-     "alias": ["Puan Maharani", "Puan"], "kecuali": []},
-    {"slug": "anies-baswedan", "nama": "Anies Baswedan", "jabatan": "Gubernur DKI Jakarta 2017–2022", "partai": "",
-     "alias": ["Anies Rasyid Baswedan", "Anies Baswedan", "Anies"], "kecuali": []},
-    {"slug": "ganjar-pranowo", "nama": "Ganjar Pranowo", "jabatan": "Gubernur Jawa Tengah 2013–2023", "partai": "PDI-P",
-     "alias": ["Ganjar Pranowo", "Ganjar"], "kecuali": []},
-    {"slug": "muhaimin-iskandar", "nama": "Muhaimin Iskandar", "jabatan": "Ketua Umum PKB", "partai": "PKB",
-     "alias": ["Muhaimin Iskandar", "Cak Imin", "Muhaimin"], "kecuali": []},
-    {"slug": "agus-harimurti-yudhoyono", "nama": "Agus Harimurti Yudhoyono", "jabatan": "Ketua Umum Partai Demokrat", "partai": "Demokrat",
-     "alias": ["Agus Harimurti Yudhoyono", "AHY"], "kecuali": []},
-    {"slug": "bahlil-lahadalia", "nama": "Bahlil Lahadalia", "jabatan": "Ketua Umum Partai Golkar", "partai": "Golkar",
-     "alias": ["Bahlil Lahadalia", "Bahlil"], "kecuali": []},
-    {"slug": "kaesang-pangarep", "nama": "Kaesang Pangarep", "jabatan": "Ketua Umum PSI", "partai": "PSI",
-     "alias": ["Kaesang Pangarep", "Kaesang"], "kecuali": []},
-    {"slug": "dedi-mulyadi", "nama": "Dedi Mulyadi", "jabatan": "Gubernur Jawa Barat", "partai": "Gerindra",
-     "alias": ["Dedi Mulyadi", "KDM"], "kecuali": []},
-    {"slug": "pramono-anung", "nama": "Pramono Anung", "jabatan": "Gubernur DKI Jakarta", "partai": "PDI-P",
-     "alias": ["Pramono Anung", "Pramono"], "kecuali": []},
-    {"slug": "sri-mulyani-indrawati", "nama": "Sri Mulyani Indrawati", "jabatan": "Menteri Keuangan 2016–2025", "partai": "",
-     "alias": ["Sri Mulyani Indrawati", "Sri Mulyani"], "kecuali": []},
-    {"slug": "purbaya-yudhi-sadewa", "nama": "Purbaya Yudhi Sadewa", "jabatan": "Menteri Keuangan", "partai": "",
-     "alias": ["Purbaya Yudhi Sadewa", "Purbaya"], "kecuali": []}
-  ]
+ "_catatan": "Daftar awal tokoh. 'alias' dicocokkan peka huruf besar/kecil dan per kata utuh. 'kecuali' = frasa yang dibuang dulu sebelum mencocokkan (untuk mencegah salah kelompok). Periksa jabatan sebelum dipublikasikan.",
+ "tokoh": [
+  {
+   "slug": "prabowo-subianto",
+   "nama": "Prabowo Subianto",
+   "jabatan": "Presiden RI",
+   "partai": "Gerindra",
+   "alias": [
+    "Prabowo Subianto",
+    "Prabowo"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "gibran-rakabuming-raka",
+   "nama": "Gibran Rakabuming Raka",
+   "jabatan": "Wakil Presiden RI 2024–2026",
+   "partai": "",
+   "alias": [
+    "Gibran Rakabuming Raka",
+    "Gibran Rakabuming",
+    "Gibran"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "amran-sulaiman",
+   "nama": "Andi Amran Sulaiman",
+   "jabatan": "Wakil Presiden RI",
+   "partai": "",
+   "alias": [
+    "Andi Amran Sulaiman",
+    "Amran Sulaiman",
+    "Amran"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "joko-widodo",
+   "nama": "Joko Widodo",
+   "jabatan": "Presiden RI 2014–2024",
+   "partai": "",
+   "alias": [
+    "Joko Widodo",
+    "Jokowi"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "megawati-soekarnoputri",
+   "nama": "Megawati Soekarnoputri",
+   "jabatan": "Ketua Umum PDI-P",
+   "partai": "PDI-P",
+   "alias": [
+    "Megawati Soekarnoputri",
+    "Megawati"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "puan-maharani",
+   "nama": "Puan Maharani",
+   "jabatan": "Ketua DPR RI",
+   "partai": "PDI-P",
+   "alias": [
+    "Puan Maharani",
+    "Puan"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "anies-baswedan",
+   "nama": "Anies Baswedan",
+   "jabatan": "Gubernur DKI Jakarta 2017–2022",
+   "partai": "",
+   "alias": [
+    "Anies Rasyid Baswedan",
+    "Anies Baswedan",
+    "Anies"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "ganjar-pranowo",
+   "nama": "Ganjar Pranowo",
+   "jabatan": "Gubernur Jawa Tengah 2013–2023",
+   "partai": "PDI-P",
+   "alias": [
+    "Ganjar Pranowo",
+    "Ganjar"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "muhaimin-iskandar",
+   "nama": "Muhaimin Iskandar",
+   "jabatan": "Ketua Umum PKB",
+   "partai": "PKB",
+   "alias": [
+    "Muhaimin Iskandar",
+    "Cak Imin",
+    "Muhaimin"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "agus-harimurti-yudhoyono",
+   "nama": "Agus Harimurti Yudhoyono",
+   "jabatan": "Ketua Umum Partai Demokrat",
+   "partai": "Demokrat",
+   "alias": [
+    "Agus Harimurti Yudhoyono",
+    "AHY"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "bahlil-lahadalia",
+   "nama": "Bahlil Lahadalia",
+   "jabatan": "Ketua Umum Partai Golkar",
+   "partai": "Golkar",
+   "alias": [
+    "Bahlil Lahadalia",
+    "Bahlil"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "kaesang-pangarep",
+   "nama": "Kaesang Pangarep",
+   "jabatan": "Ketua Umum PSI",
+   "partai": "PSI",
+   "alias": [
+    "Kaesang Pangarep",
+    "Kaesang"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "dedi-mulyadi",
+   "nama": "Dedi Mulyadi",
+   "jabatan": "Gubernur Jawa Barat",
+   "partai": "Gerindra",
+   "alias": [
+    "Dedi Mulyadi",
+    "KDM"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "pramono-anung",
+   "nama": "Pramono Anung",
+   "jabatan": "Gubernur DKI Jakarta",
+   "partai": "PDI-P",
+   "alias": [
+    "Pramono Anung",
+    "Pramono"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "sri-mulyani-indrawati",
+   "nama": "Sri Mulyani Indrawati",
+   "jabatan": "Menteri Keuangan 2016–2025",
+   "partai": "",
+   "alias": [
+    "Sri Mulyani Indrawati",
+    "Sri Mulyani"
+   ],
+   "kecuali": []
+  },
+  {
+   "slug": "purbaya-yudhi-sadewa",
+   "nama": "Purbaya Yudhi Sadewa",
+   "jabatan": "Menteri Keuangan",
+   "partai": "",
+   "alias": [
+    "Purbaya Yudhi Sadewa",
+    "Purbaya"
+   ],
+   "kecuali": []
+  }
+ ]
 }
