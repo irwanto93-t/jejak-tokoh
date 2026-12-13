@@ -49,6 +49,22 @@ class Situs:
             for slug in a["tokoh"]:
                 self.per_tokoh[slug].append(a)
         self.slug_nama = {t["slug"]: t["nama"] for t in self.tokoh}
+        p = data / "foto" / "foto.json"
+        meta = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        self.foto = {k: v for k, v in meta.items() if v.get("berkas") and (data / "foto" / f"{k}.jpg").exists()}
+
+    def ava(self, t: dict, akar: str, kelas: str = "ava") -> str:
+        if t["slug"] in self.foto:
+            return (f'<span class="{kelas} ada-foto"><img src="{akar}foto/{e(t["slug"])}.jpg" alt="Foto {e(t["nama"])}" '
+                    f'loading="lazy" width="80" height="80"></span>')
+        return f'<span class="{kelas}">{e(inisial(t["nama"]))}</span>'
+
+    def kredit_foto(self, t: dict) -> str:
+        f = self.foto.get(t["slug"])
+        if not f:
+            return ""
+        return (f'<p class="kredit">Foto: {e(f["penulis"])} · {e(f["lisensi"])} · '
+                f'<a href="{e(f["halaman"])}" rel="noopener">Wikimedia Commons</a></p>')
 
     # ---------- potongan HTML ----------
     def halaman(self, judul: str, isi: str, akar: str, aktif: str = "") -> str:
@@ -131,7 +147,7 @@ class Situs:
         terbaru = (f'<p class="terbaru"><span>Terbaru</span>{e(ar[0]["judul"])}</p>' if ar else "")
         cari = e((t["nama"] + " " + " ".join(t["alias"]) + " " + t.get("partai", "") + " " + t.get("jabatan", "")).lower())
         return (f'<a class="tokoh" href="tokoh/{e(t["slug"])}.html" data-cari="{cari}">'
-                f'<div class="atas"><span class="ava">{e(inisial(t["nama"]))}</span><div class="id"><h3>{e(t["nama"])}</h3>'
+                f'<div class="atas">{self.ava(t, "")}<div class="id"><h3>{e(t["nama"])}</h3>'
                 f'<p class="jab">{e(t.get("jabatan", ""))}</p></div>'
                 f'<div class="n"><b>{n7}</b><span>7 hari</span></div></div>'
                 f'{self.grafik(ar, 14)}{terbaru}</a>')
@@ -194,9 +210,9 @@ class Situs:
         rekan = Counter(s for a in ar for s in a["tokoh"] if s != t["slug"]).most_common(5)
         rekan_html = "".join(f'<a class="chip" href="{e(s)}.html">{e(self.slug_nama.get(s, s))} <span>{n}</span></a>' for s, n in rekan)
         isi = (f'<p class="remah"><a href="../index.html">← Semua tokoh</a></p>'
-               f'<section class="profil"><span class="ava besar">{e(inisial(t["nama"]))}</span><div>'
+               f'<section class="profil">{self.ava(t, "../", "ava besar")}<div>'
                f'<h1>{e(t["nama"])}</h1><p class="jab">{e(t.get("jabatan", ""))}{" · " + e(t["partai"]) if t.get("partai") else ""}</p>'
-               f'<p class="alias">Dicocokkan dengan: {", ".join(f"<code>{e(a)}</code>" for a in t["alias"])}</p></div></section>'
+               f'<p class="alias">Dicocokkan dengan: {", ".join(f"<code>{e(a)}</code>" for a in t["alias"])}</p>{self.kredit_foto(t)}</div></section>'
                f'<section class="statistik"><div><b>{self.hitung(ar, 1)}</b><span>24 jam</span></div><div><b>{self.hitung(ar, 7)}</b><span>7 hari</span></div>'
                f'<div><b>{self.hitung(ar, 30)}</b><span>30 hari</span></div><div class="lebar-grafik">{self.grafik(ar, 30)}<span>30 hari terakhir</span></div></section>'
                + (f'<section class="rekan"><h2>Sering muncul bersama</h2><div class="chips">{rekan_html}</div></section>' if rekan else "")
@@ -232,7 +248,7 @@ class Situs:
 <div class="scroll"><table class="tabel"><thead><tr><th>Media</th><th>Pemilik</th><th>Berita terarsip</th><th>Status feed</th></tr></thead><tbody>{''.join(baris)}</tbody></table></div>
 <h2>2. Pengelompokan</h2><p>Setiap 30 menit sistem membaca RSS resmi tiap media. Judul dan cuplikan berita dicocokkan dengan daftar nama dan alias tokoh (per kata utuh, peka huruf besar). Satu berita bisa masuk ke beberapa tokoh. Tidak ada penilaian sentimen atau opini otomatis.</p>
 <p>Pencocokan nama bisa keliru, misalnya untuk nama yang dipakai lebih dari satu orang. Kami memeriksa sampel acak setiap minggu dan memperbaiki daftar alias.</p>
-<h2>3. Yang tidak kami lakukan</h2><ul><li>Tidak menyalin isi artikel: hanya judul, cuplikan singkat, dan tautan ke media asli.</li><li>Tidak mengurutkan berdasarkan "baik" atau "buruk".</li><li>Tidak menerima pesanan untuk menambah atau menghapus berita.</li></ul>
+<h2>3. Yang tidak kami lakukan</h2><ul><li>Tidak menyalin isi artikel: hanya judul, cuplikan singkat, dan tautan ke media asli.</li><li>Tidak mengurutkan berdasarkan "baik" atau "buruk".</li><li>Foto tokoh hanya diambil dari Wikimedia Commons dengan lisensi bebas (CC atau domain publik), lengkap dengan nama pembuat dan lisensinya.</li><li>Tidak menerima pesanan untuk menambah atau menghapus berita.</li></ul>
 <h2>4. Koreksi</h2><p>{e(self.situs['kontak_koreksi'])}</p>
 </div>"""
         return self.halaman(f'Metodologi — {self.situs["nama"]}', isi, "", "metodologi")
@@ -243,6 +259,10 @@ class Situs:
         (self.keluar / "tokoh").mkdir(parents=True)
         shutil.copytree(self.statis, self.keluar / "static")
         (self.keluar / "data").mkdir()
+        if self.foto:
+            (self.keluar / "foto").mkdir()
+            for slug in self.foto:
+                shutil.copy(self.data / "foto" / f"{slug}.jpg", self.keluar / "foto" / f"{slug}.jpg")
         if (self.data / "artikel.json").exists():
             shutil.copy(self.data / "artikel.json", self.keluar / "data" / "artikel.json")
         (self.keluar / "index.html").write_text(self.beranda(), encoding="utf-8")

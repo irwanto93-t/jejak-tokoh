@@ -66,6 +66,9 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--merah)}
 .atas{display:flex;gap:12px;align-items:center}
 .id{flex:1}
 .ava{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 .9rem var(--sans)}
+.ava.ada-foto{background:var(--panel);overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.kredit{margin:6px 0 0;font-size:.72rem;color:var(--redup)}.kredit a{color:inherit}
 .ava.besar{width:76px;height:76px;font-size:1.5rem;background:var(--merah);color:#fff}
 .tokoh h3{margin:0;font:700 1.05rem/1.2 var(--sans)}
 .jab{margin:2px 0 0;color:var(--redup);font-size:.85rem}

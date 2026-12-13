@@ -75,3 +75,49 @@ class TesAlur(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TesFoto(unittest.TestCase):
+    def palsu(self, lisensi):
+        def get(url):
+            if "rest_v1/page/summary/Budi_Santoso" in url:
+                return json.dumps({"type": "standard", "originalimage": {"source": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Budi_2024.jpg"}}).encode()
+            if "rest_v1/page/summary/" in url:
+                return json.dumps({"type": "disambiguation"}).encode()
+            if "commons.wikimedia.org/w/api.php" in url:
+                self.assertIn("File%3ABudi_2024.jpg", url)
+                return json.dumps({"query": {"pages": {"1": {"imageinfo": [{"url": "u", "thumburl": "https://upload.wikimedia.org/thumb.jpg",
+                    "descriptionurl": "https://commons.wikimedia.org/wiki/File:Budi_2024.jpg",
+                    "extmetadata": {"LicenseShortName": {"value": lisensi}, "Artist": {"value": "<a href='x'>Fotografer A</a>"}}}]}}}}).encode()
+            if url == "https://upload.wikimedia.org/thumb.jpg":
+                return b"\xff\xd8JPEGDATA"
+            raise AssertionError(url)
+        return get
+
+    def test_nama_berkas(self):
+        from portal.foto import nama_berkas
+        self.assertEqual(nama_berkas("https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Foo_%28x%29.jpg/240px-Foo.jpg"), "Foo_(x).jpg")
+        self.assertIsNone(nama_berkas("https://upload.wikimedia.org/wikipedia/id/a/ab/NonFree.jpg"))
+
+    def test_lisensi_bebas_dipakai_dan_dibangun(self):
+        from portal import foto
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            h = foto.jalankan(FIX / "config", d / "data", self.palsu("CC BY-SA 4.0"), WAKTU)
+            self.assertEqual(h["baru"], ["budi-santoso"])
+            self.assertEqual(h["tanpa_foto"], ["sari-wulandari"])
+            meta = json.loads((d / "data" / "foto" / "foto.json").read_text())
+            self.assertEqual(meta["budi-santoso"]["penulis"], "Fotografer A")
+            # Jalan kedua tidak mengunduh ulang dan tidak mencoba lagi sebelum 7 hari.
+            h2 = foto.jalankan(FIX / "config", d / "data", lambda u: self.fail(u), WAKTU)
+            self.assertEqual(h2["baru"], [])
+            bangun.Situs(FIX / "config", d / "data", d / "public", AKAR / "static", WAKTU).tulis()
+            self.assertTrue((d / "public" / "foto" / "budi-santoso.jpg").exists())
+            self.assertIn('../foto/budi-santoso.jpg', (d / "public" / "tokoh" / "budi-santoso.html").read_text())
+            self.assertIn("CC BY-SA 4.0", (d / "public" / "tokoh" / "budi-santoso.html").read_text())
+
+    def test_lisensi_tidak_bebas_ditolak(self):
+        from portal import foto
+        with tempfile.TemporaryDirectory() as d:
+            h = foto.jalankan(FIX / "config", Path(d), self.palsu("Fair use"), WAKTU)
+            self.assertEqual(h["baru"], [])

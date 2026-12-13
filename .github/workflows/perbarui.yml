@@ -33,6 +33,8 @@ jobs:
         run: python -m unittest
       - name: Ambil berita
         run: python run.py ambil
+      - name: Ambil foto tokoh (hanya yang belum ada)
+        run: python run.py foto
       - name: Bangun situs
         run: python run.py bangun
       - name: Simpan arsip data

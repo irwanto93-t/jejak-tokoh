@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Perintah portal:
   python run.py ambil        ambil RSS, cocokkan tokoh, perbarui data/
+  python run.py foto         ambil foto tokoh berlisensi bebas dari Wikimedia Commons
   python run.py bangun       bangun situs statis ke public/
   python run.py cek-sumber   uji semua URL RSS (termasuk yang nonaktif)
   python run.py sampel [N]   buat CSV sampel acak untuk cek akurasi mingguan
@@ -12,7 +13,7 @@ import sys
 from datetime import timedelta
 from pathlib import Path
 
-from portal import ambil, bangun
+from portal import ambil, bangun, foto
 from portal.feed import ambil_url, parse_feed
 
 AKAR = Path(__file__).resolve().parent
@@ -28,6 +29,13 @@ def main(argv):
             print(f"  ! gagal: {u}")
         # Gagal total (semua feed error) dianggap error agar terlihat di GitHub Actions.
         return 1 if hasil["feed"] and len(hasil["feed_gagal"]) == hasil["feed"] else 0
+    if cmd == "foto":
+        h = foto.jalankan(CONFIG, DATA)
+        print(f"Foto baru: {h['baru'] or '-'}")
+        print(f"Tanpa foto berlisensi bebas: {h['tanpa_foto'] or '-'}")
+        for g in h["galat"]:
+            print(f"  ! {g}")
+        return 0
     if cmd == "bangun":
         n = bangun.Situs(CONFIG, DATA, PUBLIK, STATIS).tulis()
         print(f"{n} halaman ditulis ke {PUBLIK}")
