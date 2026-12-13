@@ -17,8 +17,8 @@
   document.querySelectorAll(".cari").forEach(function (input) {
     input.addEventListener("input", function () {
       var q = input.value.trim().toLowerCase();
-      if (input.dataset.target === ".tokoh") {
-        document.querySelectorAll(".tokoh").forEach(function (el) {
+      if (input.dataset.target !== ".berita") {
+        document.querySelectorAll(input.dataset.target).forEach(function (el) {
           el.hidden = q && el.dataset.cari.indexOf(q) === -1;
         });
       } else {
@@ -36,5 +36,16 @@
       });
       terapkan();
     });
+  });
+
+  // Waktu relatif ("2 jam lalu") untuk berita < 24 jam; tanggal lengkap tetap di tooltip.
+  var kini = Date.now();
+  document.querySelectorAll("time[datetime]").forEach(function (el) {
+    var t = Date.parse(el.getAttribute("datetime"));
+    if (isNaN(t)) return;
+    var menit = Math.round((kini - t) / 60000);
+    if (menit < 0 || menit >= 1440) return;
+    el.title = el.textContent;
+    el.textContent = menit < 1 ? "baru saja" : menit < 60 ? menit + " menit lalu" : Math.floor(menit / 60) + " jam lalu";
   });
 })();

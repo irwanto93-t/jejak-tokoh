@@ -57,15 +57,22 @@ class Situs:
         return f"""<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(judul)}</title><meta name="description" content="{e(s['tagline'])}">
+<meta name="theme-color" content="#c8102e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="{akar}static/gaya.css"><link rel="alternate" type="application/json" href="{akar}data/artikel.json">
 </head><body>
 <header class="kop"><div class="lebar">
-<a class="merek" href="{akar}index.html"><span class="logo">JT</span>{e(s['nama'])}</a>
+<a class="merek" href="{akar}index.html"><span class="logo" aria-hidden="true"></span>{e(s['nama'])}</a>
 <nav>{nav('index.html', 'Tokoh', 'beranda')}{nav('terbaru.html', 'Terbaru', 'terbaru')}{nav('metodologi.html', 'Metodologi', 'metodologi')}</nav>
 </div></header>
 <main class="lebar">{isi}</main>
-<footer class="lebar kaki"><p>{e(s['nama'])} hanya menampilkan judul dan cuplikan; hak cipta artikel milik masing-masing media. Diperbarui otomatis · terakhir {e(tgl_pendek(self.waktu.isoformat()))}.</p>
-<p>{e(s['kontak_koreksi'])}{f' <a href="{e(s["tautan_koreksi"])}">Laporkan</a>' if s.get('tautan_koreksi') else ''}</p></footer>
+<footer class="kaki"><div class="lebar">
+<p class="merek-kaki">{e(s['nama'])}</p>
+<p>{e(s['tagline'])} Hanya judul dan cuplikan yang ditampilkan; hak cipta artikel milik masing-masing media.</p>
+<p>Diperbarui otomatis tiap 30 menit · terakhir {e(tgl_pendek(self.waktu.isoformat()))} · <a href="{akar}metodologi.html">Metodologi</a></p>
+<p>{e(s['kontak_koreksi'])}{f' <a href="{e(s["tautan_koreksi"])}">Laporkan</a>' if s.get('tautan_koreksi') else ''}</p>
+</div></footer>
 <script src="{akar}static/app.js"></script>{self.analitik()}</body></html>"""
 
     def analitik(self) -> str:
@@ -74,11 +81,11 @@ class Situs:
             return ""
         return f'<script data-goatcounter="https://{e(kode)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
 
-    def kartu_artikel(self, a: dict, akar: str, tampil_tokoh=True) -> str:
+    def kartu_artikel(self, a: dict, akar: str, tampil_tokoh=True, sembunyi: str = "") -> str:
         chips = ""
         if tampil_tokoh:
-            chips = "".join(f'<a class="chip" href="{akar}tokoh/{t}.html">{e(self.slug_nama.get(t, t))}</a>' for t in a["tokoh"])
-            chips = f'<div class="chips">{chips}</div>'
+            chips = "".join(f'<a class="chip" href="{akar}tokoh/{t}.html">{e(self.slug_nama.get(t, t))}</a>' for t in a["tokoh"] if t != sembunyi)
+            chips = f'<div class="chips">{chips}</div>' if chips else ""
         ringkas = f'<p class="ringkas">{e(a["ringkasan"])}</p>' if a.get("ringkasan") else ""
         return (f'<article class="berita" data-sumber="{e(a["sumber"])}" data-cari="{e((a["judul"] + " " + a.get("ringkasan", "")).lower())}">'
                 f'<div class="meta"><span class="src">{e(self.nama_sumber.get(a["sumber"], a["sumber"]))}</span>'
@@ -86,7 +93,7 @@ class Situs:
                 f'<h3><a href="{e(a["link"])}" target="_blank" rel="noopener nofollow">{e(a["judul"])}</a></h3>'
                 f'{ringkas}{chips}</article>')
 
-    def daftar_per_hari(self, artikel: list[dict], akar: str, tampil_tokoh=True) -> str:
+    def daftar_per_hari(self, artikel: list[dict], akar: str, tampil_tokoh=True, sembunyi: str = "") -> str:
         out, hari_ini = [], None
         for a in artikel:
             h = _wib(a["terbit"]).date()
@@ -95,7 +102,7 @@ class Situs:
                     out.append("</section>")
                 out.append(f'<section class="hari"><h4 class="tgl">{e(tgl_hari(h))}</h4>')
                 hari_ini = h
-            out.append(self.kartu_artikel(a, akar, tampil_tokoh))
+            out.append(self.kartu_artikel(a, akar, tampil_tokoh, sembunyi))
         if hari_ini is not None:
             out.append("</section>")
         return "".join(out) or '<p class="kosong">Belum ada berita.</p>'
@@ -118,24 +125,60 @@ class Situs:
         return sum(1 for a in artikel if a["terbit"] >= batas)
 
     # ---------- halaman ----------
+    def kartu_tokoh(self, t: dict) -> str:
+        ar = self.per_tokoh[t["slug"]]
+        n7 = self.hitung(ar, 7)
+        terbaru = (f'<p class="terbaru"><span>Terbaru</span>{e(ar[0]["judul"])}</p>' if ar else "")
+        cari = e((t["nama"] + " " + " ".join(t["alias"]) + " " + t.get("partai", "") + " " + t.get("jabatan", "")).lower())
+        return (f'<a class="tokoh" href="tokoh/{e(t["slug"])}.html" data-cari="{cari}">'
+                f'<div class="atas"><span class="ava">{e(inisial(t["nama"]))}</span><div class="id"><h3>{e(t["nama"])}</h3>'
+                f'<p class="jab">{e(t.get("jabatan", ""))}</p></div>'
+                f'<div class="n"><b>{n7}</b><span>7 hari</span></div></div>'
+                f'{self.grafik(ar, 14)}{terbaru}</a>')
+
     def beranda(self) -> str:
-        urut = sorted(self.tokoh, key=lambda t: (-self.hitung(self.per_tokoh[t["slug"]], 7), t["nama"]))
-        kartu = []
-        for t in urut:
-            ar = self.per_tokoh[t["slug"]]
-            terbaru = (f'<p class="terbaru">{e(ar[0]["judul"])}</p>' if ar else '<p class="terbaru kosong">Belum ada berita.</p>')
-            kartu.append(
-                f'<a class="tokoh" href="tokoh/{e(t["slug"])}.html" data-cari="{e((t["nama"] + " " + " ".join(t["alias"]) + " " + t.get("partai", "")).lower())}">'
-                f'<div class="atas"><span class="ava">{e(inisial(t["nama"]))}</span><div><h3>{e(t["nama"])}</h3>'
-                f'<p class="jab">{e(t.get("jabatan", ""))}</p></div></div>'
-                f'{self.grafik(ar, 14)}'
-                f'<div class="angka"><span><b>{self.hitung(ar, 7)}</b> berita · 7 hari</span><span>{len(ar)} total</span></div>'
-                f'{terbaru}</a>')
-        isi = (f'<section class="pembuka"><h1>{e(self.situs["tagline"])}</h1>'
-               f'<p>{len(self.tokoh)} tokoh · {len([s for s in self.sumber if s.get("aktif")])} media · '
-               f'{len(self.artikel)} berita terarsip. <a href="metodologi.html">Bagaimana kami memilih sumber →</a></p>'
-               f'<input class="cari" type="search" placeholder="Cari tokoh atau partai…" aria-label="Cari tokoh" data-target=".tokoh"></section>'
-               f'<div class="grid">{"".join(kartu)}</div>')
+        nilai = {t["slug"]: self.hitung(self.per_tokoh[t["slug"]], 7) for t in self.tokoh}
+        urut = sorted(self.tokoh, key=lambda t: (-nilai[t["slug"]], -len(self.per_tokoh[t["slug"]]), t["nama"]))
+        aktif = [t for t in urut if self.per_tokoh[t["slug"]]]
+        sepi = [t for t in urut if not self.per_tokoh[t["slug"]]]
+        n_media = len([s for s in self.sumber if s.get("aktif")])
+        n7_total = self.hitung(self.artikel, 7)
+
+        # Sorotan: peringkat 7 hari
+        top = [t for t in urut if nilai[t["slug"]]][:8]
+        maks = max([nilai[t["slug"]] for t in top] or [1])
+        baris = "".join(
+            f'<a class="bar{" satu" if i == 0 else ""}" href="tokoh/{e(t["slug"])}.html"><span class="nm">{e(t["nama"])}</span>'
+            f'<span class="trek"><i style="width:{nilai[t["slug"]] / maks * 100:.1f}%"></i></span><b>{nilai[t["slug"]]}</b></a>'
+            for i, t in enumerate(top))
+        if top:
+            t0 = top[0]
+            judul = f'{e(t0["nama"])} paling banyak diberitakan pekan ini'
+            sub = f'{nilai[t0["slug"]]} dari {n7_total} berita dalam 7 hari terakhir menyebut namanya. Dihimpun otomatis dari {n_media} media kredibel.'
+        else:
+            judul, sub = e(self.situs["tagline"]), "Belum ada berita terkumpul."
+        sorotan = (f'<section class="sorotan"><div class="judul-sorotan"><p class="label">Sorotan 7 hari</p><h1>{judul}</h1><p class="sub">{sub}</p>'
+                   f'<p class="angka-besar"><span><b>{len(self.tokoh)}</b>tokoh</span><span><b>{n_media}</b>media</span><span><b>{len(self.artikel)}</b>berita terarsip</span></p></div>'
+                   f'<div class="peringkat" aria-label="Jumlah berita 7 hari per tokoh">{baris}</div></section>')
+
+        kabar = "".join(
+            f'<article class="kabar"><div class="meta"><span class="src">{e(self.nama_sumber.get(a["sumber"], a["sumber"]))}</span>'
+            f'<time datetime="{e(a["terbit"])}">{e(tgl_pendek(a["terbit"]))}</time></div>'
+            f'<h3><a href="{e(a["link"])}" target="_blank" rel="noopener nofollow">{e(a["judul"])}</a></h3>'
+            f'<div class="chips">{"".join(f"<a class=chip href=tokoh/{t}.html>{e(self.slug_nama.get(t, t))}</a>" for t in a["tokoh"])}</div></article>'
+            for a in self.artikel[:4])
+        kabar_html = (f'<section class="blok"><div class="kepala"><h2>Kabar terbaru</h2><a href="terbaru.html">Semua berita →</a></div>'
+                      f'<div class="deret">{kabar}</div></section>') if kabar else ""
+
+        sepi_html = ""
+        if sepi:
+            sepi_html = ('<div class="sepi"><h3>Belum ada berita terarsip</h3><div class="chips">'
+                         + "".join(f'<a class="chip abu tokoh-kecil" data-cari="{e(t["nama"].lower())}" href="tokoh/{e(t["slug"])}.html">{e(t["nama"])}</a>' for t in sepi)
+                         + '</div></div>')
+        isi = (sorotan + kabar_html +
+               f'<section class="blok"><div class="kepala"><h2>Semua tokoh</h2>'
+               f'<input class="cari" type="search" placeholder="Cari nama, jabatan, atau partai" aria-label="Cari tokoh" data-target=".tokoh,.tokoh-kecil"></div>'
+               f'<div class="grid">{"".join(self.kartu_tokoh(t) for t in aktif)}</div>{sepi_html}</section>')
         return self.halaman(self.situs["nama"], isi, "", "beranda")
 
     def filter_sumber(self, artikel) -> str:
@@ -158,7 +201,7 @@ class Situs:
                f'<div><b>{self.hitung(ar, 30)}</b><span>30 hari</span></div><div class="lebar-grafik">{self.grafik(ar, 30)}<span>30 hari terakhir</span></div></section>'
                + (f'<section class="rekan"><h2>Sering muncul bersama</h2><div class="chips">{rekan_html}</div></section>' if rekan else "")
                + f'<section class="alur"><div class="alat"><h2>Berita</h2><input class="cari" type="search" placeholder="Cari dalam berita…" aria-label="Cari berita" data-target=".berita"></div>'
-               f'{self.filter_sumber(ar)}{self.daftar_per_hari(ar, "../", tampil_tokoh=True)}</section>')
+               f'{self.filter_sumber(ar)}{self.daftar_per_hari(ar, "../", sembunyi=t["slug"])}</section>')
         return self.halaman(f'{t["nama"]} — {self.situs["nama"]}', isi, "../")
 
     def terbaru(self) -> str:
@@ -186,7 +229,7 @@ class Situs:
         isi = f"""<section class="pembuka kecil"><h1>Metodologi</h1><p>Cara portal ini bekerja, supaya Anda bisa menilai sendiri.</p></section>
 <div class="prosa">
 <h2>1. Sumber berita</h2><p>Kami hanya mengambil berita dari media yang memenuhi kriteria berikut:</p><ol>{krit}</ol>
-<table class="tabel"><thead><tr><th>Media</th><th>Pemilik</th><th>Berita terarsip</th><th>Status feed</th></tr></thead><tbody>{''.join(baris)}</tbody></table>
+<div class="scroll"><table class="tabel"><thead><tr><th>Media</th><th>Pemilik</th><th>Berita terarsip</th><th>Status feed</th></tr></thead><tbody>{''.join(baris)}</tbody></table></div>
 <h2>2. Pengelompokan</h2><p>Setiap 30 menit sistem membaca RSS resmi tiap media. Judul dan cuplikan berita dicocokkan dengan daftar nama dan alias tokoh (per kata utuh, peka huruf besar). Satu berita bisa masuk ke beberapa tokoh. Tidak ada penilaian sentimen atau opini otomatis.</p>
 <p>Pencocokan nama bisa keliru, misalnya untuk nama yang dipakai lebih dari satu orang. Kami memeriksa sampel acak setiap minggu dan memperbaiki daftar alias.</p>
 <h2>3. Yang tidak kami lakukan</h2><ul><li>Tidak menyalin isi artikel: hanya judul, cuplikan singkat, dan tautan ke media asli.</li><li>Tidak mengurutkan berdasarkan "baik" atau "buruk".</li><li>Tidak menerima pesanan untuk menambah atau menghapus berita.</li></ul>
