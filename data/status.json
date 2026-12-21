@@ -3,35 +3,35 @@
   "galat": null,
   "jumlah_item": 50,
   "sumber": "liputan6",
-  "terakhir_cek": "2026-12-21T08:36:12+00:00",
-  "terakhir_ok": "2026-12-21T08:36:12+00:00"
+  "terakhir_cek": "2026-12-21T09:47:28+00:00",
+  "terakhir_ok": "2026-12-21T09:47:28+00:00"
  },
  "https://feeds.bbci.co.uk/indonesia/rss.xml": {
   "galat": null,
   "jumlah_item": 21,
   "sumber": "bbcindonesia",
-  "terakhir_cek": "2026-12-21T08:36:12+00:00",
-  "terakhir_ok": "2026-12-21T08:36:12+00:00"
+  "terakhir_cek": "2026-12-21T09:47:28+00:00",
+  "terakhir_ok": "2026-12-21T09:47:28+00:00"
  },
  "https://news.detik.com/berita/rss": {
   "galat": null,
   "jumlah_item": 100,
   "sumber": "detik",
-  "terakhir_cek": "2026-12-21T08:36:12+00:00",
-  "terakhir_ok": "2026-12-21T08:36:12+00:00"
+  "terakhir_cek": "2026-12-21T09:47:28+00:00",
+  "terakhir_ok": "2026-12-21T09:47:28+00:00"
  },
  "https://rss.tempo.co/nasional": {
   "galat": null,
   "jumlah_item": 50,
   "sumber": "tempo",
-  "terakhir_cek": "2026-12-21T08:36:12+00:00",
-  "terakhir_ok": "2026-12-21T08:36:12+00:00"
+  "terakhir_cek": "2026-12-21T09:47:28+00:00",
+  "terakhir_ok": "2026-12-21T09:47:28+00:00"
  },
  "https://www.cnnindonesia.com/nasional/rss": {
   "galat": null,
-  "jumlah_item": 100,
+  "jumlah_item": 10,
   "sumber": "cnnindonesia",
-  "terakhir_cek": "2026-12-21T08:36:12+00:00",
-  "terakhir_ok": "2026-12-21T08:36:12+00:00"
+  "terakhir_cek": "2026-12-21T09:47:28+00:00",
+  "terakhir_ok": "2026-12-21T09:47:28+00:00"
  }
 }
